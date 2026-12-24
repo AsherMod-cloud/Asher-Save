@@ -2,6 +2,10 @@
 # Dependencies
 node_modules/
 
+# Opencode
+.opencode
+design-system
+
 # Environment variables
 .env
 .env.*
