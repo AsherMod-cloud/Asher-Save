@@ -1,0 +1,24 @@
+{
+  "name": "asher-save",
+  "version": "1.0.0",
+  "description": "Asher-Save — multi-platform video downloader web app with Node backend wrapping Asher-Save.js",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+  "start": "node server.js",
+  "dev": "node server.js",
+  "vercel-build": "echo \"Building for Vercel\"",
+  "vercel-postbuild": "echo \"Post-build steps\""
+},
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "downloader",
+    "tiktok",
+    "instagram",
+    "facebook",
+    "x",
+    "asher-save"
+  ]
+}

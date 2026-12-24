@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asher-Save — Downloader Video Multi-Platform | TikTok, Instagram, Facebook, X</title>
+  <meta name="description" content="Asher-Save mengunduh video dan audio dari TikTok, Instagram, Facebook, dan X langsung dari browser. Gratis, cepat, tanpa aplikasi, tanpa daftar.">
+  <meta name="theme-color" content="#FFF1F2" id="theme-color-meta">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("asher-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        var meta = document.getElementById("theme-color-meta");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0B0F19" : "#FFF1F2");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#E11D48"/>
+        <stop offset=".48" stop-color="#E11D48"/>
+        <stop offset=".52" stop-color="#2563EB"/>
+        <stop offset="1" stop-color="#2563EB"/>
+      </linearGradient>
+      <symbol id="brand-mark" viewBox="0 0 36 36">
+        <rect width="36" height="36" rx="10" fill="url(#brandGrad)"/>
+        <path d="M18 9v12m0 0-5-5m5 5 5-5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10.5 26.5h15" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+      <symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Asher-Save — kembali ke atas">
+        <svg class="brand-mark" aria-hidden="true"><use href="#brand-mark"/></svg>
+        <span class="brand-name">Asher<span class="brand-accent">-Save</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false" title="Ganti tema">
+          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="#downloader" aria-label="Mulai unduh — buka panel downloader">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <span class="header-cta-text">Mulai Unduh</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="hero-grid-pattern"></span>
+        <span class="hero-shape hero-shape--rose"></span>
+        <span class="hero-shape hero-shape--blue"></span>
+        <span class="hero-dots"></span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-block" aria-hidden="true"></span>Multi-platform downloader</p>
+          <h1 id="hero-title">Unduh video dari platform <span class="highlight">favoritmu</span>.</h1>
+          <p class="hero-lead">Asher-Save menarik video dan audio dari TikTok, Instagram, Facebook, dan X dalam hitungan detik — gratis, tanpa aplikasi, tanpa daftar.</p>
+
+          <ul class="hero-points" role="list" aria-label="Keunggulan singkat">
+            <li class="hero-point"><span class="point-num">4</span><span class="point-label">Platform</span></li>
+            <li class="hero-point"><span class="point-num">0</span><span class="point-label">Aplikasi</span></li>
+            <li class="hero-point"><span class="point-num">100%</span><span class="point-label">Gratis</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-tool" id="downloader">
+          <div class="tool-card">
+            <div class="tool-head">
+              <div>
+                <h2 class="tool-title">Tempel tautan video</h2>
+                <p class="tool-sub">Langsung unduh tanpa aplikasi.</p>
+              </div>
+              <span class="roundel" aria-hidden="true"><svg class="icon"><use href="#i-link"/></svg></span>
+            </div>
+
+            <form id="download-form" class="url-form" novalidate>
+              <label class="field-label" for="url-input">URL video</label>
+              <div class="input-row">
+                <div class="input-wrap">
+                  <svg class="icon input-icon" aria-hidden="true"><use href="#i-link"/></svg>
+                  <input id="url-input" name="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://vt.tiktok.com/..." aria-describedby="url-hint url-error" aria-invalid="false" required>
+                </div>
+                <button type="button" id="paste-btn" class="btn btn-secondary btn-paste" aria-label="Tempel tautan dari papan klip">
+                  <svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg>
+                  <span class="btn-text">Tempel</span>
+                </button>
+              </div>
+
+              <div class="field-meta">
+                <p class="field-hint" id="url-hint">Didukung: TikTok, Instagram, Facebook, dan X.</p>
+                <span class="detected" id="detected-platform" hidden></span>
+              </div>
+              <p class="field-error" id="url-error" role="alert" hidden></p>
+
+              <button type="submit" id="submit-btn" class="btn btn-primary btn-lg btn-block submit-btn">
+                <span class="btn-label"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Unduh Sekarang</span>
+                <span class="btn-loading" hidden><span class="spinner" aria-hidden="true"></span> Mengambil media…</span>
+              </button>
+            </form>
+
+            <div id="result-region" class="result-region">
+              <div class="state-panel state-panel--idle">
+                <span class="state-icon" aria-hidden="true"><svg class="icon"><use href="#i-info"/></svg></span>
+                <div>
+                  <p class="state-title">Hasil akan muncul di sini</p>
+                  <p class="state-text">Tempel tautan dari TikTok, Instagram, Facebook, atau X, lalu tekan <strong>Unduh Sekarang</strong>.</p>
+                </div>
+              </div>
+            </div>
+            <p class="sr-only" id="status-region" role="status" aria-live="polite"></p>
+          </div>
+
+          <p class="tool-footnote">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <span>Gratis, tanpa akun, tanpa menyimpan riwayat link.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="platforms" aria-labelledby="platforms-title">
+      <div class="container">
+        <div class="platforms-head">
+          <h2 id="platforms-title">Bekerja dengan platform favoritmu</h2>
+          <p>Satu antarmuka untuk tautan dari empat layanan populer.</p>
+        </div>
+        <ul class="platform-grid" role="list">
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/tiktok.svg" alt="" width="26" height="26"></span>
+            <div>
+              <h3>TikTok</h3>
+              <p>Video dan audio dari tautan tiktok.com.</p>
+            </div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/instagram.svg" alt="" width="26" height="26"></span>
+            <div>
+              <h3>Instagram</h3>
+              <p>Video dan audio dari postingan atau Reels publik.</p>
+            </div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/facebook.svg" alt="" width="26" height="26"></span>
+            <div>
+              <h3>Facebook</h3>
+              <p>Video dari facebook.com dan tautan fb.watch.</p>
+            </div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/x.svg" alt="" width="26" height="26"></span>
+            <div>
+              <h3>X (Twitter)</h3>
+              <p>Video dari x.com dan twitter.com.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section features" id="fitur" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Kenapa Asher-Save</p>
+          <h2 id="features-title">Dibuat untuk menghemat waktumu.</h2>
+          <p>Tanpa langkah berbelit. Tempel satu tautan, pilih format, selesai.</p>
+        </div>
+
+        <ul class="feature-grid" role="list">
+          <li class="feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span>
+            <h3>Empat platform, satu tempat</h3>
+            <p>TikTok, Instagram, Facebook, dan X (Twitter) — tidak perlu berpindah aplikasi atau situs.</p>
+          </li>
+          <li class="feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-sliders"/></svg></span>
+            <h3>Pilih format sesuai kebutuhan</h3>
+            <p>Unduh video, audio, atau gambar dalam kualitas yang tersedia dari sumbernya.</p>
+          </li>
+          <li class="feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-smartphone"/></svg></span>
+            <h3>Tanpa instalasi</h3>
+            <p>Berjalan langsung di browser ponsel maupun desktop. Tidak ada aplikasi yang perlu dipasang.</p>
+          </li>
+          <li class="feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-zap"/></svg></span>
+            <h3>Proses cepat</h3>
+            <p>Tempel tautan, tekan satu tombol, dan server akan mengambil daftar format yang tersedia.</p>
+          </li>
+          <li class="feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>
+            <h3>Gratis, tanpa daftar</h3>
+            <p>Tidak perlu membuat akun atau berlangganan. Buka halaman dan langsung unduh.</p>
+          </li>
+          <li class="feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>
+            <h3>Privasi terjaga</h3>
+            <p>Kami tidak menyimpan tautan yang kamu proses maupun file hasil unduhan di server.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="steps-band" id="cara-kerja" aria-labelledby="steps-title">
+      <span class="steps-pattern" aria-hidden="true"></span>
+      <span class="steps-shape steps-shape--rose" aria-hidden="true"></span>
+      <span class="steps-shape steps-shape--blue" aria-hidden="true"></span>
+      <div class="container">
+        <div class="section-head section-head--on-dark">
+          <p class="kicker kicker--light">Cara kerja</p>
+          <h2 id="steps-title">Tiga langkah, beres.</h2>
+          <p>Dari tautan menjadi file tersimpan dalam hitungan detik.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">01</span>
+            <span class="step-icon" aria-hidden="true"><svg class="icon"><use href="#i-clipboard"/></svg></span>
+            <h3>Salin &amp; tempel tautan</h3>
+            <p>Buka video di TikTok, Instagram, Facebook, atau X, salin tautannya, lalu tempel di kolom URL.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">02</span>
+            <span class="step-icon" aria-hidden="true"><svg class="icon"><use href="#i-zap"/></svg></span>
+            <h3>Tekan Unduh Sekarang</h3>
+            <p>Asher-Save memproses tautan lewat endpoint server dan menampilkan informasi media beserta formatnya.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">03</span>
+            <span class="step-icon" aria-hidden="true"><svg class="icon"><use href="#i-download"/></svg></span>
+            <h3>Pilih format &amp; simpan</h3>
+            <p>Tentukan format yang kamu inginkan, lalu unduh langsung ke perangkatmu.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-intro">
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-title">Pertanyaan yang sering diajukan.</h2>
+          <p>Belum menemukan jawabannya? Coba periksa tips singkat di samping, atau langsung tempel tautanmu di panel downloader.</p>
+          <div class="faq-tip">
+            <span class="faq-tip-icon" aria-hidden="true"><svg class="icon"><use href="#i-info"/></svg></span>
+            <p><strong>Tips:</strong> gunakan tautan publik (bukan akun privat) dan pastikan video masih tersedia.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>Platform apa saja yang didukung?</span>
+              <span class="faq-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Saat ini Asher-Save mendukung tautan dari TikTok (termasuk tautan pendek), Instagram, Facebook (termasuk fb.watch), serta X/Twitter (x.com dan twitter.com).</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Apakah Asher-Save gratis?</span>
+              <span class="faq-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Ya, gratis dan tanpa perlu membuat akun. Tidak ada langganan atau biaya tersembunyi.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Kenapa tautan saya gagal diproses?</span>
+              <span class="faq-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Pastikan tautan bersifat publik (bukan akun privat), masih aktif, dan disalin secara lengkap. Beberapa konten juga dibatasi oleh platform sumber. Jika masih gagal, tunggu beberapa saat lalu coba lagi.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Apakah saya perlu memasang aplikasi?</span>
+              <span class="faq-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Tidak. Asher-Save berjalan di browser. Halaman ini terhubung ke endpoint <code>/api/resolve</code> pada server Asher-Save yang menggunakan modul <code>Asher-Save.js</code>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Apakah ada batas jumlah permintaan?</span>
+              <span class="faq-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Untuk menjaga layanan tetap stabil, permintaan dibatasi 25 kali per menit per perangkat. Dari satu tautan, kamu tetap bisa mengunduh beberapa format sekaligus.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Apakah tautan saya disimpan?</span>
+              <span class="faq-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Tidak. Tautan hanya diproses untuk mengambil informasi media dan tidak disimpan dalam basis data.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-block">
+          <span class="cta-deco cta-deco--one" aria-hidden="true"></span>
+          <span class="cta-deco cta-deco--two" aria-hidden="true"></span>
+          <div class="cta-copy">
+            <p class="kicker kicker--light">Mulai sekarang</p>
+            <h2 id="cta-title">Siap menyimpan video favoritmu?</h2>
+            <p>Tempel tautan, pilih format, selesai — tanpa aplikasi tambahan.</p>
+          </div>
+          <a class="btn btn-cta-light btn-lg" href="#downloader">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            Buka Downloader
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Asher-Save — kembali ke atas">
+          <svg class="brand-mark" aria-hidden="true"><use href="#brand-mark"/></svg>
+          <span class="brand-name">Asher<span class="brand-accent">-Save</span></span>
+        </a>
+        <p>Downloader video multi-platform untuk TikTok, Instagram, Facebook, dan X.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <a href="#downloader">Downloader</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="footer-status">
+        <span class="status-pill" id="server-status" data-state="checking">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="server-status-text">Memeriksa server…</span>
+        </span>
+        <p class="footer-copy">© 2026 Asher-Save. Dibangun di atas endpoint Asher-Save.js.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
