@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow:
+/api/
+/server.js
+/Asher-Save.js
+
+Sitemap: https://asher-save.vercel.app/sitemap.xml
