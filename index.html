@@ -4,15 +4,33 @@
   
   <meta name="google-site-verification" content="-0l_5go2801JE0r7nkV7ae44B_ZT0NjHBwpyNtMShjk" />
   
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Asher-Save — Downloader Video Multi-Platform | TikTok, Instagram, Facebook, X</title>
-  <meta name="description" content="Asher-Save mengunduh video dan audio dari TikTok, Instagram, Facebook, dan X langsung dari browser. Gratis, cepat, tanpa aplikasi, tanpa daftar.">
-  <meta name="theme-color" content="#FFF1F2" id="theme-color-meta">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <!-- ===== Open Graph ===== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Asher-Save">
+<meta property="og:title" content="Asher-Save — Downloader & Link Resolver Multi-Platform">
+<meta property="og:description" content="Unduh video dari platform favoritmu. Baca tautan media, file host, shortlink, anime, dan manga langsung dari browser. Gratis, cepat, tanpa aplikasi, tanpa daftar.">
+<meta property="og:url" content="https://asher-save.com/">
+<meta property="og:image" content="https://asher-save.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Asher-Save — Unduh video dari platform favoritmu">
+<meta property="og:locale" content="id_ID">
+
+<!-- ===== Twitter / X ===== -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Asher-Save — Downloader & Link Resolver Multi-Platform">
+<meta name="twitter:description" content="Unduh video dari platform favoritmu. Gratis, cepat, tanpa aplikasi, tanpa daftar.">
+<meta name="twitter:image" content="https://asher-save.com/og-image.png">
+<meta name="twitter:image:alt" content="Asher-Save — Unduh video dari platform favoritmu">
+
+<!-- ===== Canonical ===== -->
+<link rel="canonical" href="https://asher-save.com/">
+
+<!-- ===== Extra ===== -->
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Asher-Save">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -106,10 +124,10 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-block" aria-hidden="true"></span>Multi-platform downloader</p>
           <h1 id="hero-title">Unduh video dari platform <span class="highlight">favoritmu</span>.</h1>
-          <p class="hero-lead">Asher-Save menarik video dan audio dari TikTok, Instagram, Facebook, dan X dalam hitungan detik — gratis, tanpa aplikasi, tanpa daftar.</p>
+          <p class="hero-lead">Asher-Save membaca tautan media, file host, shortlink, anime, dan manga dalam satu alur — gratis, tanpa aplikasi, tanpa daftar.</p>
 
           <ul class="hero-points" role="list" aria-label="Keunggulan singkat">
-            <li class="hero-point"><span class="point-num">4</span><span class="point-label">Platform</span></li>
+            <li class="hero-point"><span class="point-num">38</span><span class="point-label">Platform</span></li>
             <li class="hero-point"><span class="point-num">0</span><span class="point-label">Aplikasi</span></li>
             <li class="hero-point"><span class="point-num">100%</span><span class="point-label">Gratis</span></li>
           </ul>
@@ -119,8 +137,8 @@
           <div class="tool-card">
             <div class="tool-head">
               <div>
-                <h2 class="tool-title">Tempel tautan video</h2>
-                <p class="tool-sub">Langsung unduh tanpa aplikasi.</p>
+                <h2 class="tool-title">Tempel tautan</h2>
+                <p class="tool-sub">Langsung proses tanpa aplikasi.</p>
               </div>
               <span class="roundel" aria-hidden="true"><svg class="icon"><use href="#i-link"/></svg></span>
             </div>
@@ -139,7 +157,7 @@
               </div>
 
               <div class="field-meta">
-                <p class="field-hint" id="url-hint">Didukung: TikTok, Instagram, Facebook, dan X.</p>
+                <p class="field-hint" id="url-hint">Didukung 38 platform: sosial, audio, file host, shortlink, anime, dan manga.</p>
                 <span class="detected" id="detected-platform" hidden></span>
               </div>
               <p class="field-error" id="url-error" role="alert" hidden></p>
@@ -155,7 +173,7 @@
                 <span class="state-icon" aria-hidden="true"><svg class="icon"><use href="#i-info"/></svg></span>
                 <div>
                   <p class="state-title">Hasil akan muncul di sini</p>
-                  <p class="state-text">Tempel tautan dari TikTok, Instagram, Facebook, atau X, lalu tekan <strong>Unduh Sekarang</strong>.</p>
+                  <p class="state-text">Tempel tautan dari salah satu platform yang didukung, lalu tekan <strong>Unduh Sekarang</strong>.</p>
                 </div>
               </div>
             </div>
@@ -173,39 +191,169 @@
     <section class="platforms" aria-labelledby="platforms-title">
       <div class="container">
         <div class="platforms-head">
-          <h2 id="platforms-title">Bekerja dengan platform favoritmu</h2>
-          <p>Satu antarmuka untuk tautan dari empat layanan populer.</p>
+          <h2 id="platforms-title">Satu meja untuk semua link favoritmu</h2>
+          <p>Scrapr mengenali jejaring sosial, media host, shortlink, anime, dan manga dari satu kolom.</p>
         </div>
-        <ul class="platform-grid" role="list">
+        <ul class="platform-grid" id="platform-grid" role="list">
           <li class="platform-card">
-            <span class="platform-logo"><img src="assets/platforms/tiktok.svg" alt="" width="26" height="26"></span>
-            <div>
-              <h3>TikTok</h3>
-              <p>Video dan audio dari tautan tiktok.com.</p>
-            </div>
+            <span class="platform-logo"><img src="assets/platforms/tiktok.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>TikTok</h3><p>Video pendek dan audio.</p></div>
           </li>
           <li class="platform-card">
-            <span class="platform-logo"><img src="assets/platforms/instagram.svg" alt="" width="26" height="26"></span>
-            <div>
-              <h3>Instagram</h3>
-              <p>Video dan audio dari postingan atau Reels publik.</p>
-            </div>
+            <span class="platform-logo"><img src="assets/platforms/instagram.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Instagram</h3><p>Postingan, Reels, dan media publik.</p></div>
           </li>
           <li class="platform-card">
-            <span class="platform-logo"><img src="assets/platforms/facebook.svg" alt="" width="26" height="26"></span>
-            <div>
-              <h3>Facebook</h3>
-              <p>Video dari facebook.com dan tautan fb.watch.</p>
-            </div>
+            <span class="platform-logo"><img src="assets/platforms/youtube.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>YouTube</h3><p>Video dan audio YouTube.</p></div>
           </li>
           <li class="platform-card">
-            <span class="platform-logo"><img src="assets/platforms/x.svg" alt="" width="26" height="26"></span>
-            <div>
-              <h3>X (Twitter)</h3>
-              <p>Video dari x.com dan twitter.com.</p>
-            </div>
+            <span class="platform-logo"><img src="assets/platforms/spotify.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Spotify</h3><p>Track, album, dan audio.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/x.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Twitter / X</h3><p>Video dari X dan Twitter.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/facebook.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Facebook</h3><p>Video publik dan fb.watch.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/soundcloud.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>SoundCloud</h3><p>Track dan stream audio.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/pinterest.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Pinterest</h3><p>Pin, gambar, dan video.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/applemusic.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Apple Music</h3><p>Track dan album Apple Music.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/bilibili.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Bilibili</h3><p>Video dari Bilibili.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/douyin.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Douyin</h3><p>Video dari Douyin.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/bandcamp.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Bandcamp</h3><p>Track dan album Bandcamp.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/threads.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Threads</h3><p>Media dari Threads.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/pixiv.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Pixiv</h3><p>Ilustrasi dan media Pixiv.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/rednote.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>RedNote</h3><p>Postingan RedNote / Xiaohongshu.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/reddit.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Reddit</h3><p>Video dan media Reddit.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/terabox.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>TeraBox</h3><p>File dan stream TeraBox.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/mediafire.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>MediaFire</h3><p>Link file langsung.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/sfile.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Sfile</h3><p>File dari Sfile.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/safelinku.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Safelinku</h3><p>Buka link Safelinku.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/sub2unlock.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Sub2Unlock</h3><p>Buka link Sub2Unlock.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/rekonise.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Rekonise</h3><p>Buka link Rekonise.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/unshorten.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Unshorten</h3><p>Shortlink dan URL umum.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/pixeldrain.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Pixeldrain</h3><p>File dari Pixeldrain.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/catbox.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Catbox</h3><p>File dari Catbox.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/gdrive.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Google Drive</h3><p>File Google Drive.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/krakenfiles.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Krakenfiles</h3><p>File dari Krakenfiles.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/doodstream.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Doodstream</h3><p>Stream Doodstream.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/otakudesu.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Otakudesu</h3><p>Stream anime Otakudesu.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/gogoanime.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Gogoanime</h3><p>Stream anime Gogoanime.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/nimegami.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Nimegami</h3><p>Stream anime Nimegami.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/animetosho.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>AnimeTosho</h3><p>Mirror AnimeTosho.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/komikindo.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Komikindo</h3><p>Chapter komik dan manga.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/komiku.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Komiku</h3><p>Chapter komik dan manga.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/asurascans.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Asura Scans</h3><p>Chapter Asura Scans.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/kiryuu.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Kiryuu</h3><p>Chapter komik Kiryuu.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/komikcast.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>Komikcast</h3><p>Chapter komik Komikcast.</p></div>
+          </li>
+          <li class="platform-card">
+            <span class="platform-logo"><img src="assets/platforms/mangadex.svg" alt="" width="26" height="26" loading="lazy"></span>
+            <div><h3>MangaDex</h3><p>Chapter dari MangaDex.</p></div>
           </li>
         </ul>
+        <div class="platform-more-wrap">
+          <button type="button" class="btn btn-ghost platform-more" id="platform-more" aria-controls="platform-grid">
+            <span>Muat lebih banyak</span>
+            <span class="platform-more-count">+5</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -220,8 +368,8 @@
         <ul class="feature-grid" role="list">
           <li class="feature-card">
             <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span>
-            <h3>Empat platform, satu tempat</h3>
-            <p>TikTok, Instagram, Facebook, dan X (Twitter) — tidak perlu berpindah aplikasi atau situs.</p>
+            <h3>40 platform, satu tempat</h3>
+            <p>Social media, file host, shortlink, anime, dan manga tanpa berpindah aplikasi.</p>
           </li>
           <li class="feature-card">
             <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-sliders"/></svg></span>
@@ -268,7 +416,7 @@
             <span class="step-num">01</span>
             <span class="step-icon" aria-hidden="true"><svg class="icon"><use href="#i-clipboard"/></svg></span>
             <h3>Salin &amp; tempel tautan</h3>
-            <p>Buka video di TikTok, Instagram, Facebook, atau X, salin tautannya, lalu tempel di kolom URL.</p>
+            <p>Buka media atau file publik di salah satu platform, salin tautannya, lalu tempel di kolom URL.</p>
           </li>
           <li class="step-card">
             <span class="step-num">02</span>
@@ -305,7 +453,7 @@
               <span class="faq-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
             </summary>
             <div class="faq-answer">
-              <p>Saat ini Asher-Save mendukung tautan dari TikTok (termasuk tautan pendek), Instagram, Facebook (termasuk fb.watch), serta X/Twitter (x.com dan twitter.com).</p>
+              <p>Saat ini Asher-Save mengenali 38 platform: sosial, musik, media host, shortlink, anime, dan manga. URL publik yang belum dikenal juga diteruskan ke mode Unshorten.</p>
             </div>
           </details>
 
@@ -335,7 +483,7 @@
               <span class="faq-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
             </summary>
             <div class="faq-answer">
-              <p>Tidak. Asher-Save berjalan di browser. Halaman ini terhubung ke endpoint <code>/api/resolve</code> pada server Asher-Save yang menggunakan modul <code>Asher-Save.js</code>.</p>
+              <p>Tidak. Asher-Save berjalan di browser. Halaman ini terhubung ke endpoint <code>/api/resolve</code> yang menggunakan adapter <code>@coflyn/scrapr</code>.</p>
             </div>
           </details>
 
@@ -388,7 +536,7 @@
           <svg class="brand-mark" aria-hidden="true"><use href="#brand-mark"/></svg>
           <span class="brand-name">Asher<span class="brand-accent">-Save</span></span>
         </a>
-        <p>Downloader video multi-platform untuk TikTok, Instagram, Facebook, dan X.</p>
+        <p>Downloader dan resolver link multi-platform berbasis Scrapr.</p>
       </div>
 
       <nav class="footer-nav" aria-label="Navigasi footer">
@@ -403,7 +551,7 @@
           <span class="status-dot" aria-hidden="true"></span>
           <span id="server-status-text">Memeriksa server…</span>
         </span>
-        <p class="footer-copy">© 2026 Asher-Save. Dibangun di atas endpoint Asher-Save.js.</p>
+        <p class="footer-copy">© 2026 Asher-Save. Dibangun di atas @coflyn/scrapr.</p>
       </div>
     </div>
   </footer>

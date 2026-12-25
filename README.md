@@ -1,11 +1,11 @@
 # Asher-Save
-Downloader video multi-platform untuk TikTok, Instagram, Facebook, dan X. Antarmuka web + backend Node (nol dependensi) yang memanggil `resolveMedia()` dari `Asher-Save.js`.
+Downloader dan link resolver multi-platform berbasis Node yang menggunakan `@coflyn/scrapr` untuk media sosial, file host, shortlink, anime, dan manga.
 
 ## Struktur berkas
 
 | Berkas | Peran |
 |--------|-------|
-| `Asher-Save.js` | Modul backend asli: scraping/resolusi media dari MediaSave (TikTok, Instagram, Facebook, X) |
+| `scrapr-resolver.js` | Adapter pemilihan scraper Scrapr dan normalisasi respons untuk frontend |
 | `server.js` | Server Node: menyajikan frontend statis + endpoint `POST/GET /api/resolve` dan `/api/health` |
 | `index.html` | Frontend UI (single-page, responsif, tema gelap/terang) |
 | `styles.css` | Gaya sesuai `design-system/asher-save/MASTER.md` (rose + blue, Inter) |
@@ -65,7 +65,7 @@ Server akan mencetak alamat lokal dan jaringan (LAN), mis.:
 ```
   Lokal   : http://localhost:3000
   Jaringan: http://10.122.3.59:3000
-  Endpoint: POST /api/resolve -> Asher-Save.js resolveMedia()
+  Endpoint: POST /api/resolve -> @coflyn/scrapr melalui scrapr-resolver.js
 ```
 
 Buka `http://localhost:3000` di browser. Untuk akses dari perangkat lain di jaringan yang sama, gunakan alamat jaringan yang tercetak.
@@ -83,7 +83,7 @@ Buka `http://localhost:3000` di browser. Untuk akses dari perangkat lain di jari
 - Endpoint diuji langsung dengan tautan TikTok publik: mengembalikan `title`, `platform`, `formats`, dan `download_url`.
 
 ## Catatan hukum & penggunaan
-Asher-Save membungkus endpoint eksternal (`mediasave.site`) melalui `Asher-Save.js`. Pengguna bertanggung jawab untuk:
+Asher-Save membungkus endpoint eksternal (`@coflyn/scrapr`) melalui `scrapr-resolver.js`. Pengguna bertanggung jawab untuk:
 - Hanya mengunduh konten yang berhak atau memiliki izin untuk mengakses/mengunduhnya.
 - Ketentuan layanan platform sumber (TikTok, Instagram, Facebook, X).
 - Batas rate-limit server (25 permintaan per menit per IP) yang diterapkan di `server.js`.

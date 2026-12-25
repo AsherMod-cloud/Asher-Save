@@ -1,15 +1,16 @@
 {
   "name": "asher-save",
   "version": "1.0.0",
-  "description": "Asher-Save — multi-platform video downloader web app with Node backend wrapping Asher-Save.js",
+  "description": "Asher-Save \u2014 multi-platform video downloader web app with Node backend wrapping Asher-Save.js",
   "private": true,
   "main": "server.js",
   "scripts": {
-  "start": "node server.js",
-  "dev": "node server.js",
-  "vercel-build": "echo \"Building for Vercel\"",
-  "vercel-postbuild": "echo \"Post-build steps\""
-},
+    "start": "node server.js",
+    "dev": "node server.js",
+    "vercel-build": "echo \"Building for Vercel\"",
+    "vercel-postbuild": "echo \"Post-build steps\"",
+    "test": "node --test test/*.test.js"
+  },
   "engines": {
     "node": ">=20"
   },
@@ -20,5 +21,8 @@
     "facebook",
     "x",
     "asher-save"
-  ]
+  ],
+  "dependencies": {
+    "@coflyn/scrapr": "1.4.1"
+  }
 }

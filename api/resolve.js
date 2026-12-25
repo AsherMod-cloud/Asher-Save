@@ -1,5 +1,5 @@
 
-const { resolveMedia } = require('../Asher-Save.js');
+const { resolveMedia } = require('../scrapr-resolver');
 
 module.exports = async function handler(req, res) {
   try {

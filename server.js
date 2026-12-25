@@ -1,6 +1,6 @@
 /**
  * Asher-Save — local web server & API endpoint
- * Wraps resolveMedia() from ./Asher-Save.js and serves the static frontend.
+ * Wraps resolveMedia() from ./scrapr-resolver.js and serves the static frontend.
  *
  * Run: node server.js
  * Optional env: PORT=3000 HOST=0.0.0.0
@@ -12,7 +12,7 @@ const fsp = require("node:fs/promises");
 const path = require("node:path");
 const os = require("node:os");
 
-const { resolveMedia } = require("./Asher-Save.js");
+const { resolveMedia, PLATFORM_CATALOG } = require("./scrapr-resolver.js");
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 3000;
@@ -40,6 +40,7 @@ const STATIC_ALLOWLIST = new Set([
   "styles.css",
   "app.js",
   "favicon.svg",
+  "manus-routes.json",
 ]);
 const ASSET_EXTENSIONS = new Set([".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff2"]);
 
@@ -56,7 +57,6 @@ function sendJson(res, status, payload) {
 function setSecurityHeaders(res) {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-  res.setHeader("X-Frame-Options", "SAMEORIGIN");
 }
 
 function readJsonBody(req) {
@@ -92,7 +92,7 @@ function validateUrl(raw) {
   const value = String(raw || "").trim();
   if (!value) {
     throw Object.assign(
-      new Error("URL wajib diisi. Tempelkan link dari TikTok, Instagram, Facebook, atau X."),
+      new Error("URL wajib diisi. Tempelkan link dari salah satu platform yang didukung."),
       { statusCode: 400 }
     );
   }
@@ -145,7 +145,7 @@ function withTimeout(promise, ms) {
 async function handleResolve(req, res, urlParam) {
   const ip = req.socket.remoteAddress || "unknown";
   if (!throttle(ip)) {
-    console.error("[Server] Resolve error:", err.message);
+    console.error("[Server] Resolve throttled for:", ip);
     return sendJson(res, 429, {
       status: false,
       error: "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
@@ -226,7 +226,7 @@ const server = http.createServer(async (req, res) => {
       status: true,
       service: "Asher-Save",
       endpoint: "/api/resolve",
-      platforms: ["TikTok", "Instagram", "Facebook", "X"],
+      platforms: PLATFORM_CATALOG.map((entry) => entry.name),
     });
   }
 
@@ -265,5 +265,5 @@ server.listen(PORT, HOST, () => {
   console.log(`\n  Asher-Save siap:`);
   console.log(`  Lokal   : http://localhost:${PORT}`);
   for (const ip of lan) console.log(`  Jaringan: http://${ip}:${PORT}`);
-  console.log(`  Endpoint: POST /api/resolve  ->  Asher-Save.js resolveMedia()\n`);
+  console.log(`  Endpoint: POST /api/resolve  ->  @coflyn/scrapr\n`);
 });

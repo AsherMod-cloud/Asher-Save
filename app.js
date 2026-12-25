@@ -5,11 +5,49 @@
   const PLATFORMS = {
     tiktok: { name: "TikTok", logo: "assets/platforms/tiktok.svg" },
     instagram: { name: "Instagram", logo: "assets/platforms/instagram.svg" },
+    youtube: { name: "YouTube", logo: "assets/platforms/youtube.svg" },
+    spotify: { name: "Spotify", logo: "assets/platforms/spotify.svg" },
+    x: { name: "Twitter / X", logo: "assets/platforms/x.svg" },
     facebook: { name: "Facebook", logo: "assets/platforms/facebook.svg" },
-    x: { name: "X (Twitter)", logo: "assets/platforms/x.svg" },
+    soundcloud: { name: "SoundCloud", logo: "assets/platforms/soundcloud.svg" },
+    pinterest: { name: "Pinterest", logo: "assets/platforms/pinterest.svg" },
+    applemusic: { name: "Apple Music", logo: "assets/platforms/applemusic.svg" },
+    bilibili: { name: "Bilibili", logo: "assets/platforms/bilibili.svg" },
+    douyin: { name: "Douyin", logo: "assets/platforms/douyin.svg" },
+    bandcamp: { name: "Bandcamp", logo: "assets/platforms/bandcamp.svg" },
+    threads: { name: "Threads", logo: "assets/platforms/threads.svg" },
+    pixiv: { name: "Pixiv", logo: "assets/platforms/pixiv.svg" },
+    rednote: { name: "RedNote", logo: "assets/platforms/rednote.svg" },
+    reddit: { name: "Reddit", logo: "assets/platforms/reddit.svg" },
+    terabox: { name: "TeraBox", logo: "assets/platforms/terabox.svg" },
+    mediafire: { name: "MediaFire", logo: "assets/platforms/mediafire.svg" },
+    sfile: { name: "Sfile", logo: "assets/platforms/sfile.svg" },
+    safelinku: { name: "Safelinku", logo: "assets/platforms/safelinku.svg" },
+    sub2unlock: { name: "Sub2Unlock", logo: "assets/platforms/sub2unlock.svg" },
+    rekonise: { name: "Rekonise", logo: "assets/platforms/rekonise.svg" },
+    unshorten: { name: "Unshorten", logo: "assets/platforms/unshorten.svg" },
+    pixeldrain: { name: "Pixeldrain", logo: "assets/platforms/pixeldrain.svg" },
+    catbox: { name: "Catbox", logo: "assets/platforms/catbox.svg" },
+    gdrive: { name: "Google Drive", logo: "assets/platforms/gdrive.svg" },
+    krakenfiles: { name: "Krakenfiles", logo: "assets/platforms/krakenfiles.svg" },
+    doodstream: { name: "Doodstream", logo: "assets/platforms/doodstream.svg" },
+    otakudesu: { name: "Otakudesu", logo: "assets/platforms/otakudesu.svg" },
+    gogoanime: { name: "Gogoanime", logo: "assets/platforms/gogoanime.svg" },
+    nimegami: { name: "Nimegami", logo: "assets/platforms/nimegami.svg" },
+    animetosho: { name: "AnimeTosho", logo: "assets/platforms/animetosho.svg" },
+    komikindo: { name: "Komikindo", logo: "assets/platforms/komikindo.svg" },
+    komiku: { name: "Komiku", logo: "assets/platforms/komiku.svg" },
+    asurascans: { name: "Asura Scans", logo: "assets/platforms/asurascans.svg" },
+    kiryuu: { name: "Kiryuu", logo: "assets/platforms/kiryuu.svg" },
+    komikcast: { name: "Komikcast", logo: "assets/platforms/komikcast.svg" },
+    mangadex: { name: "MangaDex", logo: "assets/platforms/mangadex.svg" },
   };
 
-  const PLATFORM_ALIASES = { twitter: "x", ig: "instagram", fb: "facebook" };
+  const PLATFORM_ALIASES = {
+    twitter: "x", tw: "x", ig: "instagram", fb: "facebook", yt: "youtube", music: "spotify",
+    apple: "applemusic", xiaohongshu: "rednote", gdrive: "gdrive", drive: "gdrive",
+    manga: "mangadex", anime: "gogoanime",
+  };
 
   const AUDIO_EXT = new Set(["mp3", "m4a", "aac", "wav", "ogg", "opus", "flac"]);
   const IMAGE_EXT = new Set(["jpg", "jpeg", "png", "webp", "gif", "avif"]);
@@ -75,17 +113,63 @@
     return url ? url.href : "";
   }
 
+  function sanitizeDownloadUrl(value) {
+    const raw = String(value || "").trim();
+    if (/^magnet:/i.test(raw)) return raw;
+    return sanitizeHttpUrl(raw);
+  }
+
   function detectPlatform(raw) {
     const url = parseUrl(raw);
     if (!url) return null;
     const host = url.hostname.toLowerCase().replace(/^www\./, "");
     const on = (domain) => host === domain || host.endsWith("." + domain);
 
-    if (on("tiktok.com")) return "tiktok";
-    if (on("instagram.com") || on("instagr.am")) return "instagram";
-    if (on("facebook.com") || on("fb.watch") || on("fb.com")) return "facebook";
-    if (on("x.com") || on("twitter.com")) return "x";
-    return null;
+    const rules = [
+      ["tiktok", ["tiktok.com", "vt.tiktok.com", "vm.tiktok.com", "tt.site"]],
+      ["instagram", ["instagram.com", "instagr.am"]],
+      ["youtube", ["youtube.com", "youtu.be", "youtube-nocookie.com"]],
+      ["spotify", ["spotify.com"]],
+      ["x", ["x.com", "twitter.com", "t.co"]],
+      ["facebook", ["facebook.com", "fb.watch", "fb.com"]],
+      ["soundcloud", ["soundcloud.com", "on.soundcloud.com"]],
+      ["pinterest", ["pinterest.com", "pin.it"]],
+      ["applemusic", ["music.apple.com"]],
+      ["bilibili", ["bilibili.com", "bilibili.tv", "b23.tv"]],
+      ["douyin", ["douyin.com", "v.douyin.com"]],
+      ["bandcamp", ["bandcamp.com"]],
+      ["threads", ["threads.net"]],
+      ["pixiv", ["pixiv.net", "pixivision.net"]],
+      ["rednote", ["xiaohongshu.com", "xhslink.com", "rednote.com"]],
+      ["reddit", ["reddit.com", "redd.it"]],
+      ["terabox", ["terabox.com", "1024terabox.com", "teraboxapp.com"]],
+      ["mediafire", ["mediafire.com"]],
+      ["sfile", ["sfile.co", "sfile.mobi"]],
+      ["safelinku", ["safelinku.com", "sfl.gl"]],
+      ["sub2unlock", ["sub2unlock.com", "sub2unlock.io", "sub4unlock.com", "sub4unlock.io"]],
+      ["rekonise", ["rekonise.com"]],
+      ["unshorten", ["bit.ly", "tinyurl.com", "goo.gl", "is.gd", "ow.ly", "rb.gy", "shorturl.at", "amzn.to", "buff.ly", "dub.sh", "t.ly", "cutt.ly"]],
+      ["pixeldrain", ["pixeldrain.com"]],
+      ["catbox", ["catbox.moe", "litter.catbox.moe"]],
+      ["gdrive", ["drive.google.com", "docs.google.com"]],
+      ["krakenfiles", ["krakenfiles.com"]],
+      ["doodstream", ["dood.to", "doodstream.com", "d000d.com", "ds2play.com", "dood.pm"]],
+      ["otakudesu", ["otakudesu.blog", "otakudesu.cloud", "otakudesu.best", "otakudesu.lol"]],
+      ["gogoanime", ["gogoanime.com", "gogoanime3.co", "gogoanimes.fi", "gogoanime.me"]],
+      ["nimegami", ["nimegami.id"]],
+      ["animetosho", ["animetosho.org"]],
+      ["komikindo", ["komikindo.ch", "komikindo.org", "komikindo.net"]],
+      ["komiku", ["komiku.org", "komiku.id"]],
+      ["asurascans", ["asurascans.com", "asuracomic.net", "asurascans.net"]],
+      ["kiryuu", ["kiryuu.org", "kiryuu.id"]],
+      ["komikcast", ["komikcast.bz", "komikcast.me", "komikcast.com"]],
+      ["mangadex", ["mangadex.org"]],
+    ];
+    for (const [key, domains] of rules) {
+      if (domains.some(on)) return key;
+    }
+    // Valid but unknown URLs are treated as a generic unshorten request rather than rejected in the UI.
+    return "unshorten";
   }
 
   function normalizePlatform(value) {
@@ -214,7 +298,7 @@
     }
     const platform = detectPlatform(value);
     if (!platform) {
-      return { ok: false, message: "Platform belum didukung. Gunakan tautan dari TikTok, Instagram, Facebook, atau X." };
+      return { ok: false, message: "Platform belum didukung. Gunakan tautan dari salah satu platform yang didukung." };
     }
     return { ok: true, url: url.href, platform };
   }
@@ -250,7 +334,7 @@
         <span class="state-icon" aria-hidden="true">${icon("info")}</span>
         <div>
           <p class="state-title">Hasil akan muncul di sini</p>
-          <p class="state-text">Tempel tautan dari TikTok, Instagram, Facebook, atau X, lalu tekan <strong>Unduh Sekarang</strong>.</p>
+          <p class="state-text">Tempel tautan dari salah satu platform yang didukung, lalu tekan <strong>Unduh Sekarang</strong>.</p>
         </div>
       </div>`;
   }
@@ -266,7 +350,7 @@
       </div>
       <p class="skeleton-status" style="margin-top:10px">
         <span class="spinner" aria-hidden="true"></span>
-        <span>Mengambil data media dari Asher-Save…</span>
+        <span>Membaca tautan dengan Scrapr…</span>
       </p>`;
   }
 
@@ -321,7 +405,7 @@
       const size = formatSize(f.filesize != null ? f.filesize : f.size);
       if (size) subParts.push(size);
 
-      const url = sanitizeHttpUrl(f.download_url || f.url);
+      const url = sanitizeDownloadUrl(f.download_url || f.url);
       const downloadControl = url
         ? `<a class="btn btn-primary btn-sm format-download" href="${esc(url)}" target="_blank" rel="noopener noreferrer nofollow" download data-action="download" aria-label="Unduh ${esc(quality)} ${esc(ext)}">${icon("download")}<span class="format-btn-text">Unduh</span></a>`
         : `<span class="btn btn-ghost btn-sm format-download" aria-disabled="true">N/A</span>`;
@@ -613,7 +697,37 @@
     }
   }
 
+  /* ---------- Platform catalog pagination ---------- */
+  function initPlatformCatalog() {
+    const grid = document.getElementById("platform-grid");
+    const moreBtn = document.getElementById("platform-more");
+    if (!grid || !moreBtn) return;
+
+    const cards = Array.from(grid.querySelectorAll(".platform-card"));
+    const pageSize = 5;
+    let visible = pageSize;
+
+    const render = () => {
+      cards.forEach((card, index) => card.classList.toggle("is-hidden", index >= visible));
+      const remaining = Math.max(0, cards.length - visible);
+      moreBtn.hidden = remaining === 0;
+      const count = moreBtn.querySelector(".platform-more-count");
+      if (count) count.textContent = remaining ? `+${Math.min(pageSize, remaining)}` : "";
+      const label = moreBtn.querySelector("span:first-child");
+      if (label) label.textContent = remaining ? "Muat lebih banyak" : "Selesai";
+    };
+
+    moreBtn.addEventListener("click", () => {
+      visible = Math.min(cards.length, visible + pageSize);
+      render();
+      const firstNew = cards[Math.max(0, visible - pageSize)];
+      if (firstNew) firstNew.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    render();
+  }
+
   /* ---------- Init & events ---------- */
+  initPlatformCatalog();
   applyTheme(els.html.dataset.theme, false);
 
   els.themeToggle.addEventListener("click", toggleTheme);
